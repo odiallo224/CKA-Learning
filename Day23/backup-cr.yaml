@@ -1,0 +1,10 @@
+---
+apiVersion:  admins.oumar/v1
+kind: BackupPolicy
+metadata:
+  name: backup-pvc
+  namespace: default
+spec:
+  schedule:  "* 1  * * *"
+  retentionDays: 7
+  targetPVC: my-mongo-pvc  
