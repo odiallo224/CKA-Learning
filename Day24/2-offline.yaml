@@ -1,0 +1,18 @@
+---
+apiVersion: kube-green.com/v1alpha1
+kind: SleepInfo
+metadata:
+  name: sleepinfo-test 
+  labels:
+    role: offline-hours  
+spec:
+  excludeRef:
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: critical-app
+  sleepAt: '16:23'
+  suspendCronJobs: true
+  timeZone: America/New_York
+  wakeUpAt: '16:26'
+  weekdays: 0-6    
+      
