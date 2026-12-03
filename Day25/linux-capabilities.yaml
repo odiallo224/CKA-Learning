@@ -1,0 +1,18 @@
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: linux-cap
+spec:
+  containers:
+    - name: linux-cap
+      image: busybox
+      command: ["sh", "-c", "sleep 1h"]
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:    #drop list of capabilities     
+            - ALL  #Dropping all capabilities in this instance. Do this for your applications and work with dev to figure out which capabilities to allow.
+              #add:     #Allow list of capabilities
+              #- NET_ADMIN
+              #- SYS_TIME    

@@ -1,0 +1,18 @@
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: test-secure
+spec:
+  securityContext:
+    runAsUser: 1000    #Set user UID to 1000, non-root user 
+    runAsGroup: 3000   #Set group GID, non-root group
+    fsGroup: 2000      #Set group ownership of any mounted volumes so that non-root user can write to it.
+    runAsNonRoot: true # user/processes will be run as no-root user   
+  containers:
+  - image: busybox
+    name: test-sec
+    command: ["sh", "-c", "sleep 3600"]  
+    securityContext:
+      allowPrivilegeEscalation: false  #Do not allow sudo, su root privileges 
+      readOnlyRootFilesystem: true     #Read Only is allow for root files
