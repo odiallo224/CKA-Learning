@@ -1,0 +1,10 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+#Reference to base shared by all environments/apps/microservices
+resources:
+  - ../../base   #Relative path to the base
+
+#Optional: Apply name prefix/suffix, etc...
+nameSuffix: -prod
+

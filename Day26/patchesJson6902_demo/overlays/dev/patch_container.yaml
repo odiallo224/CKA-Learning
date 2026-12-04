@@ -1,0 +1,8 @@
+- op: add            #op=operation add=will add
+  path: /spec/template/spec/containers/0/env    #Add env to the firstcontainer (0=first container in the deployment)
+  value:
+    - name: LOG_LEVEL
+      value: debug
+- op: replace       #This will replace existing values or add them if not present
+  path: /spec/template/spec/containers/0/image
+  value: nginx:1.22

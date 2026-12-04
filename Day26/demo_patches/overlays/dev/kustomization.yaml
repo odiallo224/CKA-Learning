@@ -1,0 +1,54 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+#Reference to base shared by all environments/apps/microservices
+resources:
+  - ../../base   #Relative path to the base
+
+#Optional: Apply name prefix/suffix, etc... transformers
+nameSuffix: -dev
+namePrefix: app1-
+
+images:
+  - name: nginx   #Will look for container with image name nginx
+    newName: nginx
+    newTag: "latest"
+
+labels: 
+  - pairs:
+      env: dev               #Add label env=dev
+    includeSelectors: true   #Add the label to selector sections as well    
+
+commonAnnotations:
+  branch: dev
+  support: 800-888
+
+namespace: dev       #specify the namespace in which to deploy the resources
+
+replicas:
+  - name: web-nginx  
+    count: 2         #modify the deployment named web-nginx number of replicas
+
+patches:             #patches allow more flexibility than transformers
+  - target:
+      group: apps
+      version: v1
+      kind: Deployment
+      name: web-nginx
+    patch: |-
+      - op: add            #op=operation add=will add
+        path: /spec/template/spec/containers/0/env    #Add env to the firstcontainer (0=first container in the deployment)
+        value:
+          - name: LOG_LEVEL
+            value: debug
+      - op: replace       #This will replace existing values or add them if not present
+        path: /spec/template/spec/containers/0/resources
+        value:
+          requests:
+            cpu: "100m"
+            memory: "128Mi"
+          limits:
+            cpu: "250m"
+            memory: "256Mi"
+      - op: remove           #This will remove/delete whatever we specify
+        path: /metadata/labels/unused       
